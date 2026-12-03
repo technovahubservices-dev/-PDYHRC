@@ -103,3 +103,7 @@ label,.form-card label,.admin-auth-form label,.admin-account-form label{font-siz
 @media(max-width:767px){.site-header-overlay .brand-copy small{color:#d7e0dd}.site-header-solid .brand-copy small{color:#647476}.site-header-inner .brand{flex:none}.site-header .brand-copy small{max-width:100%}}
 .past-leadership-page{overflow:visible}
 .premium-hero:before,.premium-hero:after,.hero-orbit,.hero-grain,.hero-emblem{pointer-events:none}
+.brand-logo{display:block;width:100%;height:auto;max-height:100%;object-fit:contain;object-position:left center}.site-header .brand{display:flex;width:174px;flex:0 1 174px;min-width:0;align-items:center}.site-header .brand-logo{max-height:68px}.footer-brand-column>.brand{width:min(220px,100%);min-height:0}.admin-login-brand .brand,.admin-page>.brand{width:190px;flex:none}.hero-emblem{isolation:isolate}.hero-logo{position:relative;z-index:1;display:block;width:84%;height:auto;max-height:160px;object-fit:contain;filter:drop-shadow(0 12px 20px #0003)}
+@media(max-width:800px){.site-header .brand{width:148px;flex-basis:148px}.site-header .brand-logo{max-height:58px}}
+@media(max-width:400px){.site-header .brand{width:132px;flex-basis:132px}.site-header .brand-logo{max-height:52px}}
+.admin-login-brand .brand-logo,.admin-page>.brand .brand-logo{width:100%;height:auto;max-height:74px}

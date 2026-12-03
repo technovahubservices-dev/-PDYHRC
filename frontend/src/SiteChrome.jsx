@@ -2,8 +2,9 @@ import React,{useEffect,useState}from'react';
 import{Link,NavLink,useLocation}from'react-router-dom';
 import{AnimatePresence,motion,useReducedMotion}from'framer-motion';
 import{ArrowUpRight,ChevronDown,Menu,X,Youtube}from'lucide-react';
+import{assetUrl}from'./api';
 
-function Brand(){return <Link className="brand" to="/" aria-label="PDYHRC home"><span className="brand-mark">P<span>H</span></span><span className="brand-copy"><b>PDYHRC</b><small>PUDUCHERRY HUMAN RESOURCE CIRCLE</small></span></Link>}
+export function Brand({className=''}){return <Link className={`brand ${className}`.trim()} to="/" aria-label="PDYHRC home"><img className="brand-logo" src={assetUrl('/images/pdyhrc-logo-trimmed.png')} alt="Puducherry Human Resource Circle — Sculpting Untapped Potential"/></Link>}
 const links=[['Events','/events'],['Initiatives','/initiatives'],['Gallery','/gallery']];
 export function Header(){
  const[open,setOpen]=useState(false);const[scrolled,setScrolled]=useState(false);const location=useLocation();const reduced=useReducedMotion();const home=location.pathname==='/';
