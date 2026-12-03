@@ -2,7 +2,7 @@ import React,{useEffect,useState}from'react';
 import{motion,useReducedMotion}from'framer-motion';
 import{ArrowRight,MapPin}from'lucide-react';
 import{Link}from'react-router-dom';
-import{request}from'./api';
+import{assetUrl,request}from'./api';
 
 export const defaultLeaders=[
  {personId:'buvaneswari',name:'Buvaneswari G',position:'President',designation:'Manager Human Resources',organisation:'Sri Aurobindo Society',location:'Pondicherry',image:'/leadership/buvaneswari.jpeg',displayOrder:0,published:true},
@@ -21,8 +21,8 @@ export function LeadershipSection(){
  const president=leaders.find(person=>person.position?.toLowerCase()==='president')||leaders[0];const others=leaders.filter(person=>person.personId!==president?.personId);
  return <section className="exec-leadership" aria-label="Current PDYHRC office bearers"><div className="exec-leadership-inner"><motion.header className="exec-heading" initial={reduced?false:'hidden'} whileInView="show" viewport={{once:true,amount:.2}} variants={reduced?{}:enter}><span className="section-eyebrow">PEOPLE · PURPOSE · PROGRESS</span><h2>Leadership That <em>Inspires</em></h2><p>Meet the professionals driving excellence and shaping the future of PDYHRC.</p></motion.header>
  <motion.div className="exec-roster" initial={reduced?'show':'hidden'} whileInView="show" viewport={{once:true,amount:.06}} variants={{hidden:{},show:{transition:{staggerChildren:reduced?0:.12}}}}>
-  {president&&<motion.article className="exec-president" variants={reduced?{}:enter}><div className="exec-president-photo"><img src={president.image} alt={president.name} loading="lazy"/></div><div className="exec-president-info"><span className="exec-feature-label">PRESIDENT · PDYHRC</span><Details person={president} feature/><span className="exec-gold-rule"/><Link className="editorial-link" to="/office-bearers">Meet the full leadership <ArrowRight size={16}/></Link></div></motion.article>}
-  <div className="exec-grid">{others.map((person,index)=><motion.article className="exec-card" key={person.personId} variants={reduced?{}:enter} whileHover={reduced?undefined:{y:-5,transition:{duration:.24,ease:'easeOut'}}}><div className={'exec-card-photo exec-photo-'+person.personId}><img src={person.image} alt={person.name} loading="lazy"/></div><div className="exec-card-info"><Details person={person}/></div></motion.article>)}</div>
+  {president&&<motion.article className="exec-president" variants={reduced?{}:enter}><div className="exec-president-photo"><img src={assetUrl(president.image)} alt={president.name} loading="lazy"/></div><div className="exec-president-info"><span className="exec-feature-label">PRESIDENT · PDYHRC</span><Details person={president} feature/><span className="exec-gold-rule"/><Link className="editorial-link" to="/office-bearers">Meet the full leadership <ArrowRight size={16}/></Link></div></motion.article>}
+  <div className="exec-grid">{others.map((person,index)=><motion.article className="exec-card" key={person.personId} variants={reduced?{}:enter} whileHover={reduced?undefined:{y:-5,transition:{duration:.24,ease:'easeOut'}}}><div className={'exec-card-photo exec-photo-'+person.personId}><img src={assetUrl(person.image)} alt={person.name} loading="lazy"/></div><div className="exec-card-info"><Details person={person}/></div></motion.article>)}</div>
  </motion.div><div className="exec-bottom-link"><Link className="editorial-link" to="/office-bearers">View all office bearers <ArrowRight size={16}/></Link></div></div></section>;
 }
 export function Leadership(){return <main className="inner-page leadership-page"><section className="page-hero compact"><div className="eyebrow"><span/>CURRENT OFFICE BEARERS</div><h1>Leadership That<br/><em>Inspires.</em></h1><p>Meet the professionals driving excellence and shaping the future of PDYHRC.</p></section><LeadershipSection/></main>}

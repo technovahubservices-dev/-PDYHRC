@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState}from'react';
 import{AnimatePresence,motion,useReducedMotion}from'framer-motion';
-import{request}from'./api';
+import{assetUrl,request}from'./api';
 
 const localTenures=[
  {tenureId:'2016-2019',years:'2016–2019',title:'2016–2019 Executive Committee',displayOrder:0,published:true},
@@ -15,7 +15,7 @@ const localProfiles=[
 const reveal={hidden:{opacity:0,y:18},show:{opacity:1,y:0,transition:{duration:.55,ease:[.22,1,.36,1]}}};
 
 function Member({person,president=false,index=0,reduced=false}){return <motion.article className={president?'past-president':'past-member'} variants={reveal} whileHover={reduced?undefined:{y:-4,transition:{duration:.22}}}>
- <div className="past-photo"><img src={person.image} alt={person.name} loading="lazy" decoding="async" style={{objectPosition:person.objectPosition||'center'}}/></div><div className="past-person-info"><span className="past-position">{person.position}</span><h3>{person.name}<i/></h3>{person.designation&&<p>{person.designation}</p>}{person.organisation&&<p>{person.organisation}</p>}{person.location&&<small>{person.location}</small>}</div>
+ <div className="past-photo"><img src={assetUrl(person.image)} alt={person.name} loading="lazy" decoding="async" style={{objectPosition:person.objectPosition||'center'}}/></div><div className="past-person-info"><span className="past-position">{person.position}</span><h3>{person.name}<i/></h3>{person.designation&&<p>{person.designation}</p>}{person.organisation&&<p>{person.organisation}</p>}{person.location&&<small>{person.location}</small>}</div>
  </motion.article>}
 
 export function PastOfficeBearers(){

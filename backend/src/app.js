@@ -14,8 +14,10 @@ import {v2 as cloudinary} from 'cloudinary';
 import {Admin, Event, EventRegistration, Enquiry, Content, Media} from './models.js';
 
 const app = express();
-app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'","'unsafe-inline'",'https://fonts.googleapis.com'],fontSrc:["'self'",'https://fonts.gstatic.com','data:'],imgSrc:["'self'",'data:','https://images.unsplash.com','https://res.cloudinary.com'],connectSrc:["'self'",...(process.env.CORS_ORIGIN?.split(',')||['http://localhost:5173'])],objectSrc:["'none'"],baseUri:["'self'"],frameAncestors:["'none'"]}}}));
-app.use(cors({origin:process.env.CORS_ORIGIN?.split(',') || true}));
+const defaultCorsOrigins=['https://pdyhrc.vercel.app','https://technovahub.in',...(process.env.NODE_ENV==='production'?[]:['http://localhost:5173'])];
+const corsOrigins=[...new Set([...defaultCorsOrigins,...(process.env.CORS_ORIGIN||'').split(',').map(origin=>origin.trim().replace(/\/+$/,'')).filter(Boolean)])];
+app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'","'unsafe-inline'",'https://fonts.googleapis.com'],fontSrc:["'self'",'https://fonts.gstatic.com','data:'],imgSrc:["'self'",'data:','https://images.unsplash.com','https://res.cloudinary.com'],connectSrc:["'self'",...corsOrigins],objectSrc:["'none'"],baseUri:["'self'"],frameAncestors:["'none'"]}}}));
+app.use(cors({origin:corsOrigins.length?corsOrigins:true}));
 app.use(express.json({limit:'1mb'}));
 app.use('/api', rateLimit({windowMs:15*60*1000,limit:180,standardHeaders:true,legacyHeaders:false}));
 const memory = {events:[{_id:'convention-2026',slug:'10th-annual-convention',title:'10th Annual Convention',subtitle:'Celebrating a Decade of Excellence',description:'A decade of conversations, connections and ideas shaping the future of people at work.',date:new Date('2026-12-20T09:00:00+05:30'),endAt:new Date('2026-12-20T13:00:00+05:30'),venue:'Hotel Accord, Puducherry',chiefGuest:'Mrs. D. Divya, IPS',guestSpeaker:'Dr. Inspiring Ilango',fees:{Member:1350,'Non-Member':2000,Student:750},published:true}], registrations:[], enquiries:[], content:[]};

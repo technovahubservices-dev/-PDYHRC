@@ -1,1 +1,2 @@
-import {defineConfig} from 'vite';import react from '@vitejs/plugin-react';export default defineConfig({plugins:[react()],server:{proxy:{'/api':'http://localhost:5000'}}});
+import {defineConfig,loadEnv} from 'vite';import react from '@vitejs/plugin-react';
+export default defineConfig(({mode})=>{const env=loadEnv(mode,process.cwd(),'VITE_');const configuredBase=(env.VITE_BASE_PATH||'/').trim();const base=configuredBase==='.'?'./':`/${configuredBase.replace(/^\/+|\/+$/g,'')}${configuredBase==='/'?'':'/'}`;return{base,plugins:[react()],server:{proxy:{'/api':'http://localhost:5000'}}};});
