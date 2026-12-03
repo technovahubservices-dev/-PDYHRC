@@ -1,0 +1,21 @@
+import React,{useEffect,useState}from'react';
+import{Plus,Trash2,Upload,Save}from'lucide-react';
+import{defaultLeaders}from'./Leadership';
+import{request}from'./api';
+
+const makeDrafts=content=>{
+ const saved=content.filter(row=>row.type==='leadership-person');
+ const matched=new Set();
+ const result=defaultLeaders.map(base=>{const row=saved.find(item=>item.personId===base.personId);if(row)matched.add(row._id);return row?.deleted?null:{...base,...row,image:row?.image||base.image,_id:row?._id};}).filter(Boolean);
+ return result.concat(saved.filter(row=>!matched.has(row._id)&&!row.deleted));
+};
+export function LeadershipAdmin({content,onSaved,onError}){
+ const[drafts,setDrafts]=useState(()=>makeDrafts(content));
+ useEffect(()=>setDrafts(makeDrafts(content)),[content]);
+ const update=(id,key,value)=>setDrafts(rows=>rows.map(row=>row.personId===id?{...row,[key]:value}:row));
+ async function save(row){if(row.published!==false&&!row.image)return onError('Upload a photo before publishing this profile.');const payload={...row,type:'leadership-person',title:row.name};delete payload._id;delete payload.createdAt;delete payload.updatedAt;delete payload.__v;try{if(row._id)await request('/admin/content/'+row._id,{method:'PUT',body:JSON.stringify(payload)});else await request('/admin/content',{method:'POST',body:JSON.stringify(payload)});await onSaved();}catch(error){onError(error.message);}}
+ async function upload(personId,file){if(!file)return;const form=new FormData();form.append('image',file);try{const result=await request('/admin/media',{method:'POST',body:form});update(personId,'image',result.url);}catch(error){onError(error.message);}}
+ async function remove(row){try{if(row._id){const payload={...row,deleted:true};delete payload._id;delete payload.createdAt;delete payload.updatedAt;delete payload.__v;await request('/admin/content/'+row._id,{method:'PUT',body:JSON.stringify(payload)});}setDrafts(rows=>rows.filter(item=>item.personId!==row.personId));await onSaved();}catch(error){onError(error.message);}}
+ function add(){setDrafts(rows=>[...rows,{personId:'member-'+crypto.randomUUID(),name:'',position:'',designation:'',organisation:'',location:'',image:'',displayOrder:rows.length,published:false}]);}
+ return <section className="dash-leaders"><header className="dash-leaders-head"><div><h2>Current office bearers</h2><p>Edit profile details, order, visibility and photographs.</p></div><button type="button" className="button button-orange" onClick={add}><Plus size={16}/> Add profile</button></header>{[...drafts].sort((a,b)=>(a.displayOrder??0)-(b.displayOrder??0)).map(person=><form key={person.personId} className="dash-leader-row" onSubmit={ev=>{ev.preventDefault();save(person);}}><img src={person.image||'/leadership/buvaneswari.jpeg'} alt=""/><div className="dash-leader-fields"><label>Name<input value={person.name||''} onChange={e=>update(person.personId,'name',e.target.value)} required/></label><label>PDYHRC position<input value={person.position||''} onChange={e=>update(person.personId,'position',e.target.value)} required/></label><label>Professional designation<input value={person.designation||''} onChange={e=>update(person.personId,'designation',e.target.value)}/></label><label>Organisation<input value={person.organisation||''} onChange={e=>update(person.personId,'organisation',e.target.value)}/></label><label>Location<input value={person.location||''} onChange={e=>update(person.personId,'location',e.target.value)}/></label><label>Display order<input type="number" min="0" value={person.displayOrder??0} onChange={e=>update(person.personId,'displayOrder',Number(e.target.value))}/></label><label className="dash-leader-publish"><input type="checkbox" checked={person.published!==false} onChange={e=>update(person.personId,'published',e.target.checked)}/> Published</label><label className="dash-leader-upload"><Upload size={15}/> Replace photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>upload(person.personId,e.target.files?.[0])}/></label></div><div className="dash-leader-actions"><button className="button button-dark"><Save size={15}/> Save</button><button type="button" className="dash-leader-delete" onClick={()=>remove(person)} aria-label={'Remove '+(person.name||'profile')}><Trash2 size={17}/> Remove</button></div></form>)}</section>;
+}

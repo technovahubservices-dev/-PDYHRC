@@ -15,3 +15,4 @@ export const Event = model('Events');
 export const EventRegistration = model('EventRegistrations');
 export const Enquiry = model('Enquiries');
 export const Content = model('Pages');
+export const Media = model('Media');
